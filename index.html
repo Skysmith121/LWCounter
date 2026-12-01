@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8fa"><meta name="description" content="A private, local-first live word and sentence counter.">
+  <title>Wordcount — Live writing statistics</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Wordcount home"><span class="brandmark">W</span><span>wordcount<span class="branddot">.</span></span></a>
+    <div class="top-actions"><span class="privacy"><i></i> Private · Local session</span><button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">◐</button></div>
+  </header>
+  <main class="shell">
+    <section class="intro"><div><p class="eyebrow">YOUR WRITING WORKSPACE</p><h1>Words, at a glance.</h1><p class="subhead">Write, import, and measure your work. Your text stays in this browser session.</p></div><div class="doc-actions"><button class="btn btn-light" id="importBtn">＋ Import file</button><input id="fileInput" type="file" accept=".pdf,.docx,.txt,.md,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden><div class="export-wrap"><button class="btn btn-primary" id="exportBtn">Export <span>⌄</span></button><div class="menu" id="exportMenu" hidden><button data-export="txt">Plain text (.txt)</button><button data-export="md">Markdown (.md)</button><button data-export="docx">Word document (.docx)</button><button data-export="pdf">PDF document (.pdf)</button></div></div></div></section>
+    <section class="workspace">
+      <div class="editor-panel panel">
+        <div class="panel-head"><div class="doc-title"><span class="doc-icon">▤</span><input id="docName" value="Untitled document" aria-label="Document name" maxlength="100"></div><div class="editor-tools"><span id="saveState" class="save-state">Session only</span><button class="text-btn" id="copyBtn">Copy text</button><button class="text-btn danger" id="clearBtn">Clear</button></div></div>
+        <textarea id="editor" spellcheck="true" placeholder="Start writing here…\n\nOr import a PDF, DOCX, TXT, or Markdown file to count its text." aria-label="Writing editor"></textarea>
+        <div class="editor-foot"><span id="cursorInfo">0 characters</span><span>Autosaved to this tab's session</span></div>
+      </div>
+      <aside class="stats-panel panel">
+        <div class="stats-heading"><div><p class="eyebrow">LIVE ANALYTICS</p><h2>Document stats</h2></div><span class="live-pill"><i></i> LIVE</span></div>
+        <div class="primary-stat"><span class="stat-label">Total words</span><strong id="words">0</strong><span class="stat-note">Whitespace-separated words</span></div>
+        <div class="stat-grid">
+          <div class="stat-card"><span>Characters</span><strong id="chars">0</strong></div><div class="stat-card"><span>Characters · no spaces</span><strong id="charsNoSpace">0</strong></div>
+          <div class="stat-card"><span>Sentences</span><strong id="sentences">0</strong></div><div class="stat-card"><span>Paragraphs</span><strong id="paragraphs">0</strong></div>
+          <div class="stat-card"><span>Unique words</span><strong id="unique">0</strong></div><div class="stat-card"><span>Avg. words / sentence</span><strong id="avgSentence">0</strong></div>
+        </div>
+        <div class="time-stats"><div><span>Reading time</span><strong id="reading">0 min</strong></div><div><span>Speaking time</span><strong id="speaking">0 min</strong></div></div>
+        <div class="extra-stats"><div><span>Longest sentence</span><strong id="longest">0 words</strong></div><div><span>Headings (Markdown)</span><strong id="headings">0</strong></div></div>
+        <div class="stats-note">Estimates use 200 words/min for reading and 130 words/min for speaking.</div>
+      </aside>
+    </section>
+    <section class="bottom-row"><div class="format-note"><span class="format-symbol">⇧</span><div><strong>Bring your own document</strong><p>PDF, DOCX, TXT, or MD · Up to 50 MB per file</p></div></div><div class="format-note privacy-note"><span class="shield">♢</span><div><strong>Your writing stays yours</strong><p>Text is processed in your browser. No account or database.</p></div></div></section>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <footer><span>WORDCOUNT</span><span>Made for focused writing · No account · No cloud storage</span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body></html>
